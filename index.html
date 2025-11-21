@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>три в ряд by DZgas</title>
+<style>
+  body {display:flex;flex-direction:column;justify-content:center;align-items:center;height:100vh;margin:0;background-color:#f0f0f0;font-family:Arial,sans-serif;-webkit-user-select:none;-ms-user-select:none;user-select:none;overflow:hidden}
+  #game-container{position:relative;overflow:hidden;border:2px solid #333;background-color:#fff;width:500px;height:500px}
+  #game-board{display:grid;grid-template-columns:repeat(10,50px);grid-template-rows:repeat(10,50px);position:relative;z-index:1}
+  .cell{width:50px;height:50px;box-sizing:border-box;border:1px solid #ddd}
+  .element{
+    width: 40px;
+    height: 40px;
+    margin: 5px;
+    position: absolute;
+    transition: transform 0.3s ease,top 0.4s ease,left 0.4s ease!important;
+    pointer-events: none;
+    border-radius: 5px;
+  }
+  .element.removing{
+    transform: scale(0);
+    transition: transform 0.3s ease;
+  }
+  .square{background-color:var(--color)}
+  .circle{background-color:var(--color);border-radius:50%}
+  .triangle{width:0;height:0;background-color:transparent;border-left:20px solid transparent;border-right:20px solid transparent;border-bottom:40px solid var(--color)}
+  .highlight{box-shadow:0 0 10px 3px yellow}
+</style>
+</head>
+<body>
+  <div id="game-container"><div id="game-board"></div></div>
+  <script type="module" src="main.js"></script>
+</body>
+</html>
